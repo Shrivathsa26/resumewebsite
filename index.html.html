@@ -1,0 +1,176 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>My Personal Website</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            margin: 0;
+            background-color: #f2f2f2;
+        }
+
+        header {
+            background-color: #2c3e50;
+            color: white;
+            text-align: center;
+            padding: 20px;
+        }
+
+        nav {
+            background-color: #34495e;
+            text-align: center;
+            padding: 15px;
+        }
+
+        nav button {
+            background-color: white;
+            padding: 10px;
+            margin: 5px;
+            border: none;
+            cursor: pointer;
+        }
+
+        .container {
+            background-color: white;
+            width: 80%;
+            margin: 20px auto;
+            padding: 20px;
+        }
+
+        h2 {
+            color: #2c3e50;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th, td {
+            border: 1px solid black;
+            padding: 10px;
+            text-align: left;
+        }
+
+        footer {
+            background-color: #2c3e50;
+            color: white;
+            text-align: center;
+            padding: 10px;
+        }
+
+        .page {
+            display: none;
+        }
+    </style>
+
+    <script>
+        function showPage(page) {
+            var pages = document.getElementsByClassName("page");
+
+            for (var i = 0; i < pages.length; i++) {
+                pages[i].style.display = "none";
+            }
+
+            document.getElementById(page).style.display = "block";
+        }
+    </script>
+</head>
+
+<body onload="showPage('home')">
+
+    <header>
+        <h1>My Personal Website</h1>
+        <p>Welcome to My Website</p>
+    </header>
+
+    <nav>
+        <button onclick="showPage('home')">Home</button>
+        <button onclick="showPage('resume')">Resume</button>
+        <button onclick="showPage('biodata')">Bio-data</button>
+    </nav>
+
+    <div id="home" class="page container">
+        <h2>Welcome</h2>
+        <p>Hello! I am a Computer Science student.</p>
+        <p>This website contains my Resume and Bio-data.</p>
+    </div>
+
+    <div id="resume" class="page container">
+        <h2>My Resume</h2>
+
+        <p><b>Name:</b> Shrivathsa</p>
+        <p><b>Email:</b> shrivathsaprabhu26@gmail.com</p>
+        <p><b>Phone:</b> 7975195259</p>
+
+        <h2>Career Objective</h2>
+        <p>To obtain a job.</p>
+
+        <h2>Education</h2>
+
+        <table>
+            <tr>
+                <th>Course</th>
+                <th>Institution</th>
+                <th>Year</th>
+            </tr>
+
+            <tr>
+                <td>BE (CSE)</td>
+                <td>Vivekananda Engineering College</td>
+                <td>2026</td>
+            </tr>
+
+            <tr>
+                <td>PUC</td>
+                <td>Indraprastha PU College</td>
+                <td>2022</td>
+            </tr>
+
+            <tr>
+                <td>SSLC</td>
+                <td>SSSLSVK Alike</td>
+                <td>2020</td>
+            </tr>
+        </table>
+
+        <h2>Technical Skills</h2>
+        <ul>
+            <li>C Programming</li>
+            <li>Java</li>
+            <li>HTML and CSS</li>
+        </ul>
+
+        <h2>Declaration</h2>
+        <p>I hereby declare that the above information
+        is true to the best of my knowledge.</p>
+    </div>
+
+    <div id="biodata" class="page container">
+        <h2>My Bio-data</h2>
+
+        <p><b>Name:</b> Shrivathsa</p>
+        <p><b>Date of Birth:</b> 26-06-2005</p>
+        <p><b>Gender:</b> Male</p>
+        <p><b>Nationality:</b> Indian</p>
+        <p><b>Languages Known:</b> English, Kannada, Hindi</p>
+        <p><b>Address:</b> kanchana</p>
+        <p><b>Email:</b> shrivathsaprabh26@gmail.com</p>
+        <p><b>Phone:</b> 7975195259</p>
+
+        <h2>Hobbies</h2>
+        <ul>
+            <li>Reading Books</li>
+            <li>Playing Cricket</li>
+            <li>Listening to Music</li>
+        </ul>
+    </div>
+
+    <footer>
+        <p>My Personal Website</p>
+    </footer>
+
+</body>
+</html>
