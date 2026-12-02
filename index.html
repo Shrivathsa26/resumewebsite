@@ -1,116 +1,286 @@
-
 <!DOCTYPE html>
 <html>
 <head>
     <title>My Personal Website</title>
 
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <style>
+
+        * {
+            box-sizing: border-box;
+        }
+
         body {
-            font-family: Arial;
+            font-family: Arial, sans-serif;
             margin: 0;
-            background-color: #f2f2f2;
+            background-color: #f0f3f8;
+            color: #333;
         }
 
         header {
-            background-color: #2c3e50;
+            background: linear-gradient(135deg, #243b55, #4776a8);
             color: white;
             text-align: center;
-            padding: 20px;
+            padding: 40px 20px;
+        }
+
+        header h1 {
+            margin: 0;
+            font-size: 32px;
+        }
+
+        header p {
+            margin-top: 10px;
+            font-size: 16px;
         }
 
         nav {
-            background-color: #34495e;
+            background-color: white;
             text-align: center;
             padding: 15px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.08);
         }
 
         nav button {
-            background-color: white;
-            padding: 10px;
-            margin: 5px;
+            background-color: #edf2f7;
+            color: #243b55;
             border: none;
+            padding: 12px 25px;
+            margin: 5px;
+            border-radius: 6px;
+            font-size: 15px;
+            font-weight: bold;
             cursor: pointer;
+            transition: 0.3s;
+        }
+
+        nav button:hover,
+        nav button.active {
+            background-color: #345f91;
+            color: white;
         }
 
         .container {
             background-color: white;
-            width: 80%;
-            margin: 20px auto;
-            padding: 20px;
+            width: 85%;
+            max-width: 900px;
+            margin: 30px auto;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+            min-height: 300px;
         }
 
         h2 {
-            color: #2c3e50;
+            color: #345f91;
+            border-bottom: 2px solid #e5eaf0;
+            padding-bottom: 10px;
+            margin-top: 25px;
+        }
+
+        h2:first-child {
+            margin-top: 0;
+        }
+
+        p {
+            line-height: 1.7;
+            font-size: 16px;
         }
 
         table {
             width: 100%;
             border-collapse: collapse;
+            margin-top: 15px;
+        }
+
+        th {
+            background-color: #345f91;
+            color: white;
         }
 
         th, td {
-            border: 1px solid black;
-            padding: 10px;
+            border: 1px solid #ddd;
+            padding: 13px;
             text-align: left;
         }
 
+        tr:nth-child(even) {
+            background-color: #f2f6fa;
+        }
+
+        ul {
+            line-height: 2;
+        }
+
+        li::marker {
+            color: #345f91;
+        }
+
+        .welcome {
+            text-align: center;
+            padding: 35px 10px;
+        }
+
+        .welcome h2 {
+            border: none;
+            font-size: 30px;
+        }
+
+        .welcome p {
+            color: #666;
+        }
+
+        .info {
+            background-color: #f5f8fc;
+            padding: 12px 18px;
+            margin: 10px 0;
+            border-left: 4px solid #4776a8;
+            border-radius: 5px;
+        }
+
         footer {
-            background-color: #2c3e50;
+            background-color: #243b55;
             color: white;
             text-align: center;
-            padding: 10px;
+            padding: 18px;
+            margin-top: 40px;
         }
 
         .page {
             display: none;
         }
+
+        @media (max-width: 600px) {
+
+            header h1 {
+                font-size: 25px;
+            }
+
+            .container {
+                width: 94%;
+                padding: 18px;
+            }
+
+            nav button {
+                padding: 10px 14px;
+                font-size: 13px;
+            }
+
+            table {
+                font-size: 13px;
+            }
+
+            th, td {
+                padding: 8px;
+            }
+        }
+
     </style>
 
     <script>
+
         function showPage(page) {
+
             var pages = document.getElementsByClassName("page");
 
             for (var i = 0; i < pages.length; i++) {
                 pages[i].style.display = "none";
             }
 
+            var buttons = document.querySelectorAll("nav button");
+
+            for (var i = 0; i < buttons.length; i++) {
+                buttons[i].classList.remove("active");
+            }
+
             document.getElementById(page).style.display = "block";
+
+            document.getElementById(page + "Btn").classList.add("active");
+
         }
+
     </script>
+
 </head>
 
 <body onload="showPage('home')">
 
     <header>
+
         <h1>My Personal Website</h1>
-        <p>Welcome to My Website</p>
+
+        <p>Welcome to My Personal Portfolio</p>
+
     </header>
 
     <nav>
-        <button onclick="showPage('home')">Home</button>
-        <button onclick="showPage('resume')">Resume</button>
-        <button onclick="showPage('biodata')">Bio-data</button>
+
+        <button id="homeBtn" onclick="showPage('home')">
+            Home
+        </button>
+
+        <button id="resumeBtn" onclick="showPage('resume')">
+            Resume
+        </button>
+
+        <button id="biodataBtn" onclick="showPage('biodata')">
+            Bio-data
+        </button>
+
     </nav>
 
+
+    <!-- HOME PAGE -->
+
     <div id="home" class="page container">
-        <h2>Welcome</h2>
-        <p>Hello! I am a Computer Science student.</p>
-        <p>This website contains my Resume and Bio-data.</p>
+
+        <div class="welcome">
+
+            <h2>Welcome!</h2>
+
+            <p>Hello! I am Shrivathsa, a Computer Science Engineering student.</p>
+
+            <p>
+                Welcome to my personal website.
+                Here you can explore my Resume and Bio-data.
+            </p>
+
+        </div>
+
     </div>
 
+
+    <!-- RESUME PAGE -->
+
     <div id="resume" class="page container">
+
         <h2>My Resume</h2>
 
-        <p><b>Name:</b> Shrivathsa</p>
-        <p><b>Email:</b> shrivathsaprabhu26@gmail.com</p>
-        <p><b>Phone:</b> 7975195259</p>
+        <div class="info">
+            <b>Name:</b> Shrivathsa
+        </div>
+
+        <div class="info">
+            <b>Email:</b> shrivathsaprabhu26@gmail.com
+        </div>
+
+        <div class="info">
+            <b>Phone:</b> 7975195259
+        </div>
+
 
         <h2>Career Objective</h2>
-        <p>To obtain a job.</p>
 
-        <h2>Education</h2>
+        <p>
+            To obtain a job.
+        </p>
+
+
+        <h2>Educational Qualification</h2>
 
         <table>
+
             <tr>
                 <th>Course</th>
                 <th>Institution</th>
@@ -134,42 +304,83 @@
                 <td>SSSLSVK Alike</td>
                 <td>2020</td>
             </tr>
+
         </table>
 
+
         <h2>Technical Skills</h2>
+
         <ul>
             <li>C Programming</li>
             <li>Java</li>
             <li>HTML and CSS</li>
         </ul>
 
+
         <h2>Declaration</h2>
-        <p>I hereby declare that the above information
-        is true to the best of my knowledge.</p>
+
+        <p>
+            I hereby declare that the above information
+            is true to the best of my knowledge.
+        </p>
+
     </div>
 
+
+    <!-- BIO-DATA PAGE -->
+
     <div id="biodata" class="page container">
+
         <h2>My Bio-data</h2>
 
-        <p><b>Name:</b> Shrivathsa</p>
-        <p><b>Date of Birth:</b> 26-06-2005</p>
-        <p><b>Gender:</b> Male</p>
-        <p><b>Nationality:</b> Indian</p>
-        <p><b>Languages Known:</b> English, Kannada, Hindi</p>
-        <p><b>Address:</b> kanchana</p>
-        <p><b>Email:</b> shrivathsaprabh26@gmail.com</p>
-        <p><b>Phone:</b> 7975195259</p>
+        <div class="info">
+            <b>Name:</b> Shrivathsa
+        </div>
+
+        <div class="info">
+            <b>Date of Birth:</b> 26-06-2005
+        </div>
+
+        <div class="info">
+            <b>Gender:</b> Male
+        </div>
+
+        <div class="info">
+            <b>Nationality:</b> Indian
+        </div>
+
+        <div class="info">
+            <b>Languages Known:</b> English, Kannada, Hindi
+        </div>
+
+        <div class="info">
+            <b>Address:</b> kanchana
+        </div>
+
+        <div class="info">
+            <b>Email:</b> shrivathsaprabh26@gmail.com
+        </div>
+
+        <div class="info">
+            <b>Phone:</b> 7975195259
+        </div>
+
 
         <h2>Hobbies</h2>
+
         <ul>
             <li>Reading Books</li>
             <li>Playing Cricket</li>
             <li>Listening to Music</li>
         </ul>
+
     </div>
 
+
     <footer>
-        <p>My Personal Website</p>
+
+        <p>My Personal Website | Resume & Bio-data</p>
+
     </footer>
 
 </body>
